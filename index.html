@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Turf Scorer</title>
+    <link rel="icon" href="logo.png">
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-image: url('rugby-sport-environment-filed.jpg');
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-size: cover;
+        /* background: linear-gradient(120deg, #ffecd2, #fcb69f); */
+        margin: 0;
+        padding: 0;
+      }
+
+      h1 {
+        text-align: center;
+        color: #000000;
+        margin: 20px 10px;
+        font-size: 2rem;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .team-box {
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .teamA-box {
+        background: linear-gradient(120deg, #51c8e6, #2c9ac9);
+        /* background-image: url('cricket-equipment-digital-art.jpg');
+        background-repeat: no-repeat;
+        background-size: cover; */
+        border: 2px solid #00129c;
+      }
+
+      .teamB-box {
+        background: linear-gradient(120deg, #f6d365, #fda085);
+        /* background-image: url('cricket-equipment-digital-art (1).jpg');
+        background-repeat: no-repeat;
+        background-size:cover ; */
+        border: 2px solid #f28a3c;
+      }
+
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select {
+        /* opacity: 0.8; */
+        width: 98%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 2px solid #ccc;
+        text-transform: uppercase;
+        font-size: 1rem;
+      }
+
+      button {
+        /* background-color: #f3124a; */
+        background: linear-gradient(120deg,#f75981,#d80339);
+        color: #fff;
+        padding: 12px 25px;
+        margin-top: 20px;
+        border: 2px solid ;
+        border-radius: 18px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      button:hover{
+        background:linear-gradient(120deg,#fb8cdf,#9c0676);
+      }
+
+      .players-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .status-bar {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .main-box {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .score-box {
+        background: #f5f7f9;
+        padding: 20px;
+        border-radius: 8px;
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .main-score {
+        font-size: 32px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .batsmen {
+        margin-top: 10px;
+        font-size: 16px;
+      }
+
+      .striker {
+        font-weight: bold;
+        color: #27ae60;
+      }
+
+      .bowler-box {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #333;
+      }
+
+      .target {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .buttons button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .btn-run {
+        background:linear-gradient(120deg,#4a5efc,#00129c);
+        color: #fff;
+        box-shadow: 5px 5px  rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-wicket {
+        background: #e74c3c;
+        color: #fff;
+                box-shadow: 5px 5px  rgba(0, 0, 0, 0.3);
+
+      }
+
+      .btn-change {
+        background: #8e44ad;
+        color: #fff;
+                box-shadow: 5px 5px  rgba(0, 0, 0, 0.3);
+
+      }
+
+      .btn-reset {
+        background: #f39c12;
+        color: #fff;
+                box-shadow: 5px 5px  rgba(0, 0, 0, 0.3);
+
+      }
+      .btn-change:active{
+        background-color: #f23c76;
+      }
+
+      #playerChangePanel,
+      #bowlerChangePanel,
+      #newInningsPanel,
+      #wicketWhoOutPanel {
+        margin: 20px auto;
+        padding: 20px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        max-width: 400px;
+        background: #fff;
+      }
+
+      .firework {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: transparent;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #fff;
+        animation: firework 1s ease-out forwards;
+        z-index: 10001;
+      }
+
+      @keyframes firework {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(50);
+          opacity: 0;
+        }
+      }
+
+      #celebrationOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 0.4),
+          rgba(0, 0, 0, 0.9)
+        );
+        animation: fadePulse 3s infinite alternate;
+        z-index: 10000;
+        display: none;
+      }
+
+      @keyframes fadePulse {
+        0% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0.9;
+        }
+      }
+
+      #winnerMessage {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 2px 2px 10px #000;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 20px 40px;
+        border-radius: 10px;
+        z-index: 10002;
+        display: none;
+        text-align: center;
+      }
+
+      #winnerMessage button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 5px;
+        background: #e74c3c;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* ==== Mobile Responsive ==== */
+      @media (max-width: 768px) {
+        .container {
+          padding: 15px;
+        }
+        .players-box {
+          grid-template-columns: 1fr;
+        }
+        .main-box {
+          flex-direction: column;
+          align-items: center;
+        }
+        .score-box {
+          width: 100%;
+          min-width: unset;
+        }
+        .main-score {
+          font-size: 28px;
+        }
+        .buttons button {
+          flex: 1 1 40%;
+          max-width: 150px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        #winnerMessage {
+          font-size: 1.5rem;
+          padding: 15px 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 1.5rem;
+        }
+        .buttons button {
+          font-size: 14px;
+          padding: 8px 15px;
+        }
+        .main-score {
+          font-size: 24px;
+        }
+        .target {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cricket Score Tracker</h1>
+    <div id="celebrationOverlay"></div>
+    <div id="winnerMessage"></div>
+
+    <!-- Setup Form -->
+    <div class="container" id="step1">
+      <form id="setupForm">
+        <div class="team-box teamA-box">
+          <label>Team A Name:</label>
+          <input type="text" id="teamA" required />
+          <label>Number of Players (Team A):</label>
+          <input type="number" id="teamAcount" min="1" max="15" value="11" />
+          <div id="teamAPlayers"></div>
+        </div>
+        <div class="team-box teamB-box">
+          <label>Team B Name:</label>
+          <input type="text" id="teamB" required />
+          <label>Number of Players (Team B):</label>
+          <input type="number" id="teamBcount" min="1" max="15" value="11" />
+          <div id="teamBPlayers"></div>
+        </div>
+        <label>Number of Overs:</label>
+        <input type="number" id="overs" min="1" required />
+        <label>Select Batting Team:</label>
+        <select id="battingTeam" required>
+          <option value="">--Select--</option>
+        </select>
+        <button type="submit">Next</button>
+      </form>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="container hidden" id="step2">
+      <h2>Select Players for First Over</h2>
+      <label>Striker:</label
+      ><select id="striker"></select>
+      <label>Non-Striker:</label
+      ><select id="nonstriker"></select>
+      <label>Bowler:</label
+      ><select id="bowler"></select>
+      <button id="startMatch">Start Match</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="hidden" id="scoreboard">
+      <div class="status-bar">
+        <span id="battingStatus"></span> | <span id="oversStatus"></span>
+      </div>
+      <div class="main-box">
+        <div class="score-box" id="battingBox">
+          <h2 id="battingTeamName"></h2>
+          <div class="main-score" id="battingScore">0/0</div>
+          <div class="batsmen" id="batsmenInfo"></div>
+          <div class="bowler-box" id="bowlerInfo"></div>
+        </div>
+        <div class="score-box" id="bowlingBox">
+          <h2 id="bowlingTeamName"></h2>
+          <div class="main-score" id="bowlingScore">0/0</div>
+        </div>
+      </div>
+      <div class="target" id="targetInfo"></div>
+      <div class="buttons">
+        <button class="btn-run" onclick="addRuns(0)">0</button>
+        <button class="btn-run" onclick="addRuns(1)">1</button>
+        <button class="btn-run" onclick="addRuns(2)">2</button>
+        <button class="btn-run" onclick="addRuns(3)">3</button>
+        <button class="btn-run" onclick="addRuns(4)">4</button>
+        <button class="btn-run" onclick="addRuns(6)">6</button>
+        <button class="btn-run" onclick="extraRun('wide')">Wide</button>
+        <button class="btn-run" onclick="extraRun('noball')">No Ball</button>
+        <button class="btn-wicket" onclick="addWicket()">Wicket</button>
+        <button class="btn-change" onclick="showBatsmanChangePanel()">
+          Change Batsman
+        </button>
+        <button class="btn-reset" onclick="resetMatch()">Reset Match</button>
+      </div>
+
+      <!-- New Change Batsman Panel -->
+      <div id="batsmanChangePanel" class="hidden">
+        <h3 style="text-shadow: 0px 0px 2px white;background-color: whitesmoke; width: 10%; border-radius: 5px;">Change Batsman</h3>
+        <label style="text-shadow: 0px 0px 2px  white; background-color: whitesmoke;width: 20%;border-radius: 5px;">Which batsman to change?</label>
+        <select id="batsmanToChangeSelect">
+          <option value="striker">
+            Striker - <span id="strikerName"></span>
+          </option>
+          <option value="nonstriker">
+            Non-Striker - <span id="nonstrikerName"></span>
+          </option>
+        </select>
+        <label style="text-shadow: 0px 0px 2px  white; background-color: whitesmoke;width: 20%;border-radius: 5px;">Select new batsman:</label>
+        <select id="newBatsmanChangeSelect"></select>
+        <button onclick="confirmChangeBatsman()">Confirm</button>
+      </div>
+
+      <!-- Panels -->
+      <div id="wicketWhoOutPanel" class="hidden">
+        <h3>Who got out?</h3>
+        <select id="wicketWhoOutSelect"></select>
+        <button onclick="confirmWhoOut()">Confirm</button>
+      </div>
+      <div id="playerChangePanel" class="hidden">
+        <h3>Select New Batsman</h3>
+        <select id="newBatsmanSelect"></select>
+        <button onclick="confirmNewBatsman()">Confirm</button>
+      </div>
+      <div id="bowlerChangePanel" class="hidden">
+        <h3>Select New Bowler</h3>
+        <select id="newBowlerSelect"></select>
+        <button onclick="confirmNewBowler()">Confirm</button>
+      </div>
+      <div id="newInningsPanel" class="hidden">
+        <h3>Second Innings - Select Striker/Non-Striker/Bowler</h3>
+        <label>Striker:</label
+        ><select id="newStrikerSelect"></select>
+        <label>Non-Striker:</label
+        ><select id="newNonStrikerSelect"></select>
+        <label>Bowler:</label
+        ><select id="newInningsBowlerSelect"></select>
+        <button onclick="confirmNewInnings()">Start Second Innings</button>
+      </div>
+    </div>
+
+    <script>
+      let teamA = { name: "", score: 0, wickets: 0, overs: 0, players: [] };
+      let teamB = { name: "", score: 0, wickets: 0, overs: 0, players: [] };
+      let batting, bowling, striker, nonstriker, bowler;
+      let balls = 0,
+        totalOvers,
+        firstInnings = true,
+        target = 0,
+        scoreUpdateAllowed = true;
+      let fireworkInterval,
+        needBowlerChange = false;
+
+      const teamAPlayersDiv = document.getElementById("teamAPlayers");
+      const teamBPlayersDiv = document.getElementById("teamBPlayers");
+      const battingTeamSelect = document.getElementById("battingTeam");
+
+      function generatePlayerInputs(team, count) {
+        let container = team === "A" ? teamAPlayersDiv : teamBPlayersDiv;
+        container.innerHTML =
+          '<label>Players:</label><div class="players-box">';
+        for (let i = 1; i <= count; i++)
+          container.innerHTML += `<input type="text" placeholder="Player ${i}" required />`;
+        container.innerHTML += "</div>";
+      }
+
+      document
+        .getElementById("teamAcount")
+        .addEventListener("input", (e) =>
+          generatePlayerInputs("A", e.target.value)
+        );
+      document
+        .getElementById("teamBcount")
+        .addEventListener("input", (e) =>
+          generatePlayerInputs("B", e.target.value)
+        );
+      generatePlayerInputs("A", 11);
+      generatePlayerInputs("B", 11);
+
+      document
+        .getElementById("teamA")
+        .addEventListener("input", updateBattingOptions);
+      document
+        .getElementById("teamB")
+        .addEventListener("input", updateBattingOptions);
+
+      function updateBattingOptions() {
+        const tA = document.getElementById("teamA").value.toUpperCase();
+        const tB = document.getElementById("teamB").value.toUpperCase();
+        battingTeamSelect.innerHTML = `<option value="">--Select--</option>`;
+        if (tA)
+          battingTeamSelect.innerHTML += `<option value="${tA}">${tA}</option>`;
+        if (tB)
+          battingTeamSelect.innerHTML += `<option value="${tB}">${tB}</option>`;
+      }
+
+      function createPlayerObjects(players) {
+        return players.map((p) => ({
+          name: p.toUpperCase(),
+          runs: 0,
+          balls: 0,
+          out: false,
+          runsConceded: 0,
+          wickets: 0,
+        }));
+      }
+
+      function findPlayer(team, name) {
+        return team.players.find((p) => p.name === name);
+      }
+
+      document.getElementById("setupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        teamA.name = document.getElementById("teamA").value.toUpperCase();
+        teamB.name = document.getElementById("teamB").value.toUpperCase();
+        teamA.players = createPlayerObjects(
+          Array.from(teamAPlayersDiv.querySelectorAll("input")).map(
+            (i) => i.value
+          )
+        );
+        teamB.players = createPlayerObjects(
+          Array.from(teamBPlayersDiv.querySelectorAll("input")).map(
+            (i) => i.value
+          )
+        );
+        batting =
+          document.getElementById("battingTeam").value === teamA.name
+            ? teamA
+            : teamB;
+        bowling = batting === teamA ? teamB : teamA;
+        totalOvers = parseInt(document.getElementById("overs").value);
+
+        const strikerSelect = document.getElementById("striker");
+        const nonstrikerSelect = document.getElementById("nonstriker");
+        strikerSelect.innerHTML = "";
+        nonstrikerSelect.innerHTML = "";
+        batting.players.forEach((p) => {
+          strikerSelect.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+          nonstrikerSelect.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+        });
+        const bowlerSelect = document.getElementById("bowler");
+        bowlerSelect.innerHTML = "";
+        bowling.players.forEach(
+          (p) =>
+            (bowlerSelect.innerHTML += `<option value="${p.name}">${p.name}</option>`)
+        );
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+      });
+
+      document.getElementById("startMatch").addEventListener("click", () => {
+        striker = document.getElementById("striker").value;
+        nonstriker = document.getElementById("nonstriker").value;
+        if (striker === nonstriker)
+          return alert("Striker & Non-Striker cannot be same!");
+        bowler = document.getElementById("bowler").value;
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("scoreboard").classList.remove("hidden");
+        updateDisplay();
+      });
+
+      function showBatsmanChangePanel() {
+        document
+          .getElementById("batsmanChangePanel")
+          .classList.remove("hidden");
+        document.querySelector(
+          "#batsmanToChangeSelect option[value='striker']"
+        ).textContent = `Striker - ${striker}`;
+        document.querySelector(
+          "#batsmanToChangeSelect option[value='nonstriker']"
+        ).textContent = `Non-Striker - ${nonstriker}`;
+        const select = document.getElementById("newBatsmanChangeSelect");
+        select.innerHTML = "";
+        batting.players
+          .filter((p) => !p.out && p.name !== striker && p.name !== nonstriker)
+          .forEach((p) => {
+            select.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+          });
+      }
+
+      function confirmChangeBatsman() {
+        const toChange = document.getElementById("batsmanToChangeSelect").value;
+        const newBatsman = document.getElementById(
+          "newBatsmanChangeSelect"
+        ).value;
+        if (toChange === "striker") striker = newBatsman;
+        else nonstriker = newBatsman;
+        document.getElementById("batsmanChangePanel").classList.add("hidden");
+        updateDisplay();
+      }
+
+      function displayOvers() {
+        let totalBalls = batting.overs * 6 + balls;
+        return `${Math.floor(totalBalls / 6)}.${totalBalls % 6}`;
+      }
+
+      function updateDisplay() {
+        document.getElementById("battingTeamName").innerText = batting.name;
+        document.getElementById(
+          "battingScore"
+        ).innerText = `${batting.score}/${batting.wickets}`;
+        document.getElementById("bowlingTeamName").innerText = bowling.name;
+        document.getElementById(
+          "bowlingScore"
+        ).innerText = `${bowling.score}/${bowling.wickets}`;
+        document.getElementById("battingStatus").innerText =
+          batting.name + " Batting";
+        document.getElementById(
+          "oversStatus"
+        ).innerText = `Overs: ${displayOvers()}/${totalOvers}`;
+        let s = findPlayer(batting, striker),
+          ns = findPlayer(batting, nonstriker);
+        document.getElementById(
+          "batsmenInfo"
+        ).innerHTML = `<span class="striker">${s.name}* ${s.runs}(${s.balls})</span><br>${ns.name} ${ns.runs}(${ns.balls})`;
+        let b = findPlayer(bowling, bowler);
+        document.getElementById(
+          "bowlerInfo"
+        ).innerText = `Bowler: ${b.name} - ${b.runsConceded} runs, ${b.wickets} wkts`;
+        document.getElementById("targetInfo").innerText =
+          target > 0 ? `Target: ${target}` : "";
+      }
+
+      function addRuns(r) {
+        if (!scoreUpdateAllowed || needBowlerChange) return;
+        batting.score += r;
+        findPlayer(batting, striker).runs += r;
+        findPlayer(batting, striker).balls++;
+        findPlayer(bowling, bowler).runsConceded += r;
+        balls++;
+        if (r % 2 === 1) [striker, nonstriker] = [nonstriker, striker];
+        if (balls === 6) {
+          balls = 0;
+          batting.overs++;
+          [striker, nonstriker] = [nonstriker, striker];
+          needBowlerChange = true;
+          showBowlerPanel();
+        }
+        checkEndConditions();
+        updateDisplay();
+      }
+
+      function extraRun(type) {
+        if (!scoreUpdateAllowed || needBowlerChange) return;
+        batting.score += 1;
+        findPlayer(bowling, bowler).runsConceded += 1;
+        if (type === "noball") findPlayer(batting, striker).runs += 1;
+        updateDisplay();
+      }
+
+      function addWicket() {
+        if (!scoreUpdateAllowed || needBowlerChange) return;
+        document.getElementById("wicketWhoOutPanel").classList.remove("hidden");
+        const select = document.getElementById("wicketWhoOutSelect");
+        select.innerHTML = `<option value="${striker}">${striker}</option><option value="${nonstriker}">${nonstriker}</option>`;
+      }
+
+      function confirmWhoOut() {
+        const outPlayer = document.getElementById("wicketWhoOutSelect").value;
+        findPlayer(batting, outPlayer).out = true;
+        batting.wickets++;
+        findPlayer(bowling, bowler).wickets++;
+        balls++;
+        document.getElementById("wicketWhoOutPanel").classList.add("hidden");
+        if (batting.wickets === batting.players.length - 1)
+          checkEndConditions();
+        else {
+          document
+            .getElementById("playerChangePanel")
+            .classList.remove("hidden");
+          const select = document.getElementById("newBatsmanSelect");
+          select.innerHTML = "";
+          batting.players
+            .filter(
+              (p) => !p.out && p.name !== striker && p.name !== nonstriker
+            )
+            .forEach((p) => {
+              select.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+            });
+        }
+        if (balls === 6) {
+          balls = 0;
+          batting.overs++;
+          [striker, nonstriker] = [nonstriker, striker];
+          needBowlerChange = true;
+          showBowlerPanel();
+        }
+        updateDisplay();
+      }
+
+      function confirmNewBatsman() {
+        let newBatsman = document.getElementById("newBatsmanSelect").value;
+        striker = newBatsman;
+        document.getElementById("playerChangePanel").classList.add("hidden");
+        updateDisplay();
+        if (batting.wickets === batting.players.length - 1) {
+          if (firstInnings) startSecondInnings();
+          else declareWinner();
+        }
+      }
+
+      function showBowlerPanel() {
+        document.getElementById("bowlerChangePanel").classList.remove("hidden");
+        const select = document.getElementById("newBowlerSelect");
+        select.innerHTML = "";
+        bowling.players.forEach(
+          (p) =>
+            (select.innerHTML += `<option value="${p.name}">${p.name}</option>`)
+        );
+      }
+
+      function confirmNewBowler() {
+        bowler = document.getElementById("newBowlerSelect").value;
+        needBowlerChange = false;
+        document.getElementById("bowlerChangePanel").classList.add("hidden");
+        updateDisplay();
+      }
+
+      function checkEndConditions() {
+        if (
+          batting.wickets === batting.players.length - 1 ||
+          batting.overs === totalOvers
+        ) {
+          if (firstInnings) {
+            needBowlerChange = false;
+            startSecondInnings();
+          } else declareWinner();
+        } else if (!firstInnings && batting.score >= target) declareWinner();
+      }
+
+      function startSecondInnings() {
+        firstInnings = false;
+        target = batting.score + 1;
+        [batting, bowling] = [bowling, batting];
+        balls = 0;
+        batting.overs = 0;
+        needBowlerChange = false;
+        document.getElementById("newInningsPanel").classList.remove("hidden");
+        const sSel = document.getElementById("newStrikerSelect");
+        const nsSel = document.getElementById("newNonStrikerSelect");
+        const bSel = document.getElementById("newInningsBowlerSelect");
+        sSel.innerHTML = "";
+        nsSel.innerHTML = "";
+        batting.players.forEach((p) => {
+          if (!p.out) {
+            sSel.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+            nsSel.innerHTML += `<option value="${p.name}">${p.name}</option>`;
+          }
+        });
+        bSel.innerHTML = "";
+        bowling.players.forEach(
+          (p) =>
+            (bSel.innerHTML += `<option value="${p.name}">${p.name}</option>`)
+        );
+      }
+
+      function confirmNewInnings() {
+        const selectedStriker =
+          document.getElementById("newStrikerSelect").value;
+        const selectedNonStriker = document.getElementById(
+          "newNonStrikerSelect"
+        ).value;
+        const selectedBowler = document.getElementById(
+          "newInningsBowlerSelect"
+        ).value;
+        if (selectedStriker === selectedNonStriker) {
+          alert("Striker & Non-Striker cannot be same in second innings!");
+          return;
+        }
+        striker = selectedStriker;
+        nonstriker = selectedNonStriker;
+        bowler = selectedBowler;
+        document.getElementById("newInningsPanel").classList.add("hidden");
+        updateDisplay();
+      }
+
+      function declareWinner() {
+        scoreUpdateAllowed = false;
+        let winner =
+          teamA.score > teamB.score
+            ? teamA.name
+            : teamB.score > teamA.score
+            ? teamB.name
+            : "Match Tied!";
+        showFireworks(winner);
+      }
+
+      function resetMatch() {
+        location.reload();
+      }
+
+      function showFireworks(winner) {
+        const overlay = document.getElementById("celebrationOverlay");
+        const msg = document.getElementById("winnerMessage");
+        overlay.style.display = "block";
+        msg.innerHTML = `${winner} Wins!<br><button onclick="location.reload()">OK</button>`;
+        msg.style.display = "block";
+        fireworkInterval = setInterval(() => {
+          const f = document.createElement("div");
+          f.className = "firework";
+          f.style.top = Math.random() * window.innerHeight + "px";
+          f.style.left = Math.random() * window.innerWidth + "px";
+          document.body.appendChild(f);
+          setTimeout(() => f.remove(), 1000);
+        }, 200);
+        setTimeout(() => clearInterval(fireworkInterval), 3000);
+      }
+
+      // === Re Ball ===
+      function reBall() {
+        if (balls > 0) balls--;
+        else if (batting.overs > 0) {
+          batting.overs--;
+          balls = 5;
+        }
+        updateDisplay();
+      }
+    </script>
+  </body>
+</html>
